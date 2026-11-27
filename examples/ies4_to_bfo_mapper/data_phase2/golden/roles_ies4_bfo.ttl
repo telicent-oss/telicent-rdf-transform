@@ -1,0 +1,155 @@
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix data: <http://example.org/rdf/data/> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:anne_head_of_cardio_end a obo:BFO_0000035 ;  # Process boundary
+    obo:BFO_0000139 data:anne_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199 iso8601:20250112 .  # occupies temporal region
+
+data:anne_head_of_cardio_start a obo:BFO_0000035 ;  # Process boundary
+    obo:BFO_0000139 data:anne_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199 iso8601:20230120 .  # occupies temporal region
+
+data:fred_head_of_cardio_end a obo:BFO_0000035 ;  # Process boundary
+    obo:BFO_0000139 data:fred_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199 iso8601:20250124 .  # occupies temporal region
+
+data:jo_biden_first_term_president_end a obo:BFO_0000035 ;  # Process boundary
+    obo:BFO_0000139 data:jo_biden_first_term_president ;  # temporal part of
+    obo:BFO_0000199 iso8601:20250120 .  # occupies temporal region
+
+data:jo_biden_first_term_president_start a obo:BFO_0000035 ;  # Process boundary
+    obo:BFO_0000139 data:jo_biden_first_term_president ;  # temporal part of
+    obo:BFO_0000199 iso8601:20210120 .  # occupies temporal region
+
+data:st_marrys_hospital_history a obo:BFO_0000182 ;  # History
+    obo:BFO_0000184 data:st_marrys_hospital ;  # history of
+    obo:BFO_0000200 data:st_marrys_hospital_spacetime .  # occupies spatiotemporal region
+
+data:anne a obo:BFO_0000030 ;  # Object
+    rdfs:label "Anne" ;
+    obo:BFO_0000196 data:head_of_cardio_anne .  # bearer of
+
+data:anne_head_of_cardio_gain_of_role a obo:BFO_0000015 ;  # Process
+    obo:BFO_0000199 data:anne_head_of_cardio_gain_of_role_interval .  # occupies temporal region
+
+data:anne_head_of_cardio_gain_of_role_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000224 iso8601:20230120 .  # has last instant
+
+data:anne_head_of_cardio_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000222 iso8601:20230120 ;  # has first instant
+    obo:BFO_0000224 iso8601:20250112 .  # has last instant
+
+data:anne_head_of_cardio_loss_of_role a obo:BFO_0000015 ;  # Process
+    obo:BFO_0000199 data:anne_head_of_cardio_loss_of_role_interval .  # occupies temporal region
+
+data:anne_head_of_cardio_loss_of_role_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000222 iso8601:20250112 .  # has first instant
+
+data:anne_history a obo:BFO_0000182 ;  # History
+    obo:BFO_0000184 data:anne ;  # history of
+    obo:BFO_0000200 data:anne_spacetime .  # occupies spatiotemporal region
+
+data:anne_spacetime a obo:BFO_0000011 .  # Spatiotemporal region
+
+data:fred a obo:BFO_0000030 ;  # Object
+    rdfs:label "Fred" ;
+    obo:BFO_0000196 data:head_of_cardio_fred .  # bearer of
+
+data:fred_head_of_cardio_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000224 iso8601:20250124 .  # has last instant
+
+data:fred_head_of_cardio_loss_of_role a obo:BFO_0000015 ;  # Process
+    obo:BFO_0000199 data:fred_head_of_cardio_loss_of_role_interval .  # occupies temporal region
+
+data:fred_head_of_cardio_loss_of_role_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000222 iso8601:20250124 .  # has first instant
+
+data:fred_history a obo:BFO_0000182 ;  # History
+    obo:BFO_0000184 data:fred ;  # history of
+    obo:BFO_0000200 data:fred_spacetime .  # occupies spatiotemporal region
+
+data:fred_spacetime a obo:BFO_0000011 .  # Spatiotemporal region
+
+data:head_of_cardio_anne a obo:BFO_0000023 ;  # Role
+    rdfs:label "Head of Cardio at St.Mary's" ;
+    obo:BFO_0000056 data:anne_head_of_cardio,  # participates in at some time
+        data:anne_head_of_cardio_gain_of_role,
+        data:anne_head_of_cardio_loss_of_role ;
+    cco:ont00001992 data:st_marrys_hospital .  # has organizational context
+
+data:head_of_cardio_fred a obo:BFO_0000023 ;  # Role
+    rdfs:label "Head of Cardio at St.Mary's" ;
+    obo:BFO_0000056 data:fred_head_of_cardio,  # participates in at some time
+        data:fred_head_of_cardio_loss_of_role ;
+    cco:ont00001992 data:st_marrys_hospital .  # has organizational context
+
+data:jo_biden a obo:BFO_0000030 ;  # Object
+    rdfs:label "Joe Biden" ;
+    obo:BFO_0000196 data:president_of_USA_jo_biden .  # bearer of
+
+data:jo_biden_first_term_president_gain_of_role a obo:BFO_0000015 ;  # Process
+    obo:BFO_0000199 data:jo_biden_first_term_president_gain_of_role_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president_gain_of_role_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000224 iso8601:20210120 .  # has last instant
+
+data:jo_biden_first_term_president_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000222 iso8601:20210120 ;  # has first instant
+    obo:BFO_0000224 iso8601:20250120 .  # has last instant
+
+data:jo_biden_first_term_president_loss_of_role a obo:BFO_0000015 ;  # Process
+    obo:BFO_0000199 data:jo_biden_first_term_president_loss_of_role_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president_loss_of_role_interval a obo:BFO_0000202 ;  # Temporal interval
+    obo:BFO_0000222 iso8601:20250120 .  # has first instant
+
+data:jo_biden_history a obo:BFO_0000182 ;  # History
+    obo:BFO_0000184 data:jo_biden ;  # history of
+    obo:BFO_0000200 data:jo_biden_spacetime .  # occupies spatiotemporal region
+
+data:jo_biden_spacetime a obo:BFO_0000011 .  # Spatiotemporal region
+
+data:president_of_USA_jo_biden a obo:BFO_0000023 ;  # Role
+    rdfs:label "President of USA" ;
+    obo:BFO_0000056 data:jo_biden_first_term_president,  # participates in at some time
+        data:jo_biden_first_term_president_gain_of_role,
+        data:jo_biden_first_term_president_loss_of_role .
+
+data:st_marrys_hospital_spacetime a obo:BFO_0000011 .  # Spatiotemporal region
+
+data:fred_head_of_cardio a obo:BFO_0000015 ;  # Process
+    rdfs:label "Fred - Head of Cardio" ;
+    obo:BFO_0000132 data:fred_history ;  # occurrent part of
+    obo:BFO_0000199 data:fred_head_of_cardio_interval .  # occupies temporal region
+
+data:anne_head_of_cardio a obo:BFO_0000015 ;  # Process
+    rdfs:label "Anne - Head of Cardio" ;
+    obo:BFO_0000132 data:anne_history ;  # occurrent part of
+    obo:BFO_0000199 data:anne_head_of_cardio_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president a obo:BFO_0000015 ;  # Process
+    rdfs:label "Joe Biden 1st term" ;
+    obo:BFO_0000132 data:jo_biden_history ;  # occurrent part of
+    obo:BFO_0000199 data:jo_biden_first_term_president_interval .  # occupies temporal region
+
+data:st_marrys_hospital a obo:BFO_0000027 ;  # Object aggregate
+    rdfs:label "St.Mary's Hospital" .
+
+iso8601:20210120 a obo:BFO_0000203 ;  # Temporal instant
+    rdfs:label "2021-01-20"^^xsd:string .
+
+iso8601:20230120 a obo:BFO_0000203 ;  # Temporal instant
+    rdfs:label "2023-01-20"^^xsd:string .
+
+iso8601:20250112 a obo:BFO_0000203 ;  # Temporal instant
+    rdfs:label "2025-01-12"^^xsd:string .
+
+iso8601:20250120 a obo:BFO_0000203 ;  # Temporal instant
+    rdfs:label "2025-01-20"^^xsd:string .
+
+iso8601:20250124 a obo:BFO_0000203 ;  # Temporal instant
+    rdfs:label "2025-01-24"^^xsd:string .

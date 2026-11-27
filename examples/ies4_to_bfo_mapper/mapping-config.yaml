@@ -9,6 +9,7 @@ namespaces:
   xsd:  "http://www.w3.org/2001/XMLSchema#"
   owl:  "http://www.w3.org/2002/07/owl#"
   data: "http://example.org/rdf/data/"
+  iso8601: "http://iso.org/iso8601#"
 
 mapping_file: mappings.ttl
 mapping_file_format: text/turtle
@@ -330,7 +331,7 @@ queries:
         FILTER EXISTS { ?history a <http://purl.obolibrary.org/obo/BFO_0000182> . }
       }
 
-  # 7a. ParticularPeriod period node rewrite to BFO one-dimensional temporal region
+  # 7a. Temporal period node rewrite to BFO one-dimensional temporal region
 
   - name: "map_period_node"
     description: >
@@ -370,6 +371,188 @@ queries:
       WHERE {
         ?process ies:inPeriod ?period .
         ?period  a            <http://purl.obolibrary.org/obo/BFO_0000038> .
+      }
+
+  # 7c. Bounding states to BFO process boundary (BFO_0000035)
+
+  - name: "map_bounding_state"
+    description: >
+      Transform ies:BoundingState with ies:isStartOf / ies:isEndOf into a BFO
+      process boundary (BFO_0000035) that is a temporal part of (BFO_0000139)
+      the bounded process. The bounded process gets a temporal interval
+      (BFO_0000202) whose first instant (BFO_0000222) or last instant
+      (BFO_0000224) is the boundary's time.
+    enabled: true
+    order: 12
+    query: |
+      DELETE {
+        ?boundary a          ies:BoundingState .
+        ?boundary ?boundProp ?process .
+      }
+      INSERT {
+        ?boundary a                                             <http://purl.obolibrary.org/obo/BFO_0000035> .
+        ?boundary <http://purl.obolibrary.org/obo/BFO_0000139> ?process .
+        ?process  <http://purl.obolibrary.org/obo/BFO_0000199> ?interval .
+        ?interval a                                             <http://purl.obolibrary.org/obo/BFO_0000202> .
+        ?interval ?instantProp                                  ?instant .
+      }
+      WHERE {
+        VALUES (?boundProp ?instantProp) {
+          (ies:isStartOf <http://purl.obolibrary.org/obo/BFO_0000222>)
+          (ies:isEndOf   <http://purl.obolibrary.org/obo/BFO_0000224>)
+        }
+        ?boundary a          ies:BoundingState .
+        ?boundary ?boundProp ?process .
+        OPTIONAL {
+          ?boundary <http://purl.obolibrary.org/obo/BFO_0000199> ?instant .
+        }
+        BIND(IRI(CONCAT(STR(?process), "_interval")) AS ?interval)
+      }
+
+  # 7d. Retype boundary periods as BFO temporal instant (BFO_0000203)
+
+  - name: "map_boundary_instant"
+    description: >
+      Retype temporal regions occupied only by process boundaries from
+      BFO_0000038 (one-dimensional temporal region) to BFO_0000203
+      (temporal instant).
+    enabled: true
+    order: 13
+    query: |
+      DELETE {
+        ?instant a <http://purl.obolibrary.org/obo/BFO_0000038> .
+      }
+      INSERT {
+        ?instant a <http://purl.obolibrary.org/obo/BFO_0000203> .
+      }
+      WHERE {
+        ?boundary a                                             <http://purl.obolibrary.org/obo/BFO_0000035> .
+        ?boundary <http://purl.obolibrary.org/obo/BFO_0000199> ?instant .
+        ?instant  a                                             <http://purl.obolibrary.org/obo/BFO_0000038> .
+        FILTER NOT EXISTS {
+          ?other <http://purl.obolibrary.org/obo/BFO_0000199> ?instant .
+          FILTER NOT EXISTS { ?other a <http://purl.obolibrary.org/obo/BFO_0000035> . }
+        }
+      }
+
+  # 7e. Roles — one BFO role per bearer
+  #
+  # An ies:Post is a single 4D individual shared over time by several holders
+  # (e.g. head_of_cardio held by Anne, then Fred). A BFO role (BFO_0000023)
+  # inheres in exactly one bearer, so each (post, person) pair from an
+  # ies:InPost state becomes its own role individual <post>_<person>.
+  #
+  #   person  BFO_0000196 bearer of            role
+  #   role    BFO_0000056 participates in      InPost process
+  #   role    cco:ont00001992 has organizational context  organisation
+  #
+  # The person is linked to the role only by bearer of; the person does not
+  # participate in the role processes. The InPost state itself stays a BFO
+  # process that is an occurrent part of the person's history (existing state
+  # pattern, rules 6 / 100 / 101).
+
+  - name: "map_post_to_role"
+    description: >
+      For each ies:InPost state linking a person (already mapped to BFO_0000030)
+      to an ies:Post, create a bearer-specific BFO role (BFO_0000023) borne by
+      the person (BFO_0000196). The role participates in (BFO_0000056) the
+      InPost state. If the post ies:isPartOf an organisation
+      (already mapped to BFO_0000027), the role gets
+      cco:ont00001992 (has organizational context) to it.
+    enabled: true
+    order: 14
+    query: |
+      INSERT {
+        ?role    a                                                    <http://purl.obolibrary.org/obo/BFO_0000023> .
+        ?role    rdfs:label                                           ?label .
+        ?role    <http://purl.obolibrary.org/obo/BFO_0000056>         ?state .
+        ?role    <https://www.commoncoreontologies.org/ont00001992>   ?org .
+        ?person  <http://purl.obolibrary.org/obo/BFO_0000196>         ?role .
+      }
+      WHERE {
+        ?post   a                ies:Post .
+        ?state  a                ies:InPost ;
+                ies:isStateOf    ?post ;
+                ies:isStateOf    ?person .
+        ?person a                <http://purl.obolibrary.org/obo/BFO_0000030> .
+        FILTER (?person != ?post)
+        OPTIONAL { ?post rdfs:label ?label . }
+        OPTIONAL {
+          ?post ies:isPartOf ?org .
+          ?org  a            <http://purl.obolibrary.org/obo/BFO_0000027> .
+        }
+        BIND(IRI(CONCAT(STR(?post), "_", REPLACE(STR(?person), "^.*[/#]", ""))) AS ?role)
+      }
+
+  # 7f. Gain of role / loss of role processes
+  #
+  # The InPost bounding states are already process boundaries (rule 7c) at
+  # temporal instants. A role cannot participate in a process boundary
+  # (range of BFO_0000056 is process), so in addition a gain-of-role and a
+  # loss-of-role process are created that the role participates in (the
+  # bearer is linked to the role only by bearer of).
+  #
+  # No new time points are created: the gain and loss meet the InPost process
+  # at its own instants.
+  #   gain interval  has last instant  (BFO_0000224) = InPost first instant
+  #   loss interval  has first instant (BFO_0000222) = InPost last instant
+
+  - name: "map_role_gain_loss"
+    description: >
+      For each InPost process with a first instant (start) or last instant
+      (end), create <state>_gain_of_role / <state>_loss_of_role as BFO
+      processes (BFO_0000015) in which the role participates (BFO_0000056).
+      Each occupies (BFO_0000199) a temporal interval (BFO_0000202) that meets
+      the InPost process: the gain interval's last instant is the InPost
+      first instant, the loss interval's first instant is the InPost last
+      instant.
+    enabled: true
+    order: 15
+    query: |
+      INSERT {
+        ?change          a                                             <http://purl.obolibrary.org/obo/BFO_0000015> .
+        ?change          <http://purl.obolibrary.org/obo/BFO_0000199> ?changeInterval .
+        ?changeInterval  a                                             <http://purl.obolibrary.org/obo/BFO_0000202> .
+        ?changeInterval  ?meetProp                                     ?instant .
+        ?role            <http://purl.obolibrary.org/obo/BFO_0000056> ?change .
+      }
+      WHERE {
+        VALUES (?instantProp ?meetProp ?suffix) {
+          (<http://purl.obolibrary.org/obo/BFO_0000222> <http://purl.obolibrary.org/obo/BFO_0000224> "_gain_of_role")
+          (<http://purl.obolibrary.org/obo/BFO_0000224> <http://purl.obolibrary.org/obo/BFO_0000222> "_loss_of_role")
+        }
+        ?role           a                                             <http://purl.obolibrary.org/obo/BFO_0000023> ;
+                        <http://purl.obolibrary.org/obo/BFO_0000056> ?state .
+        ?state          a                                             ies:InPost ;
+                        <http://purl.obolibrary.org/obo/BFO_0000199> ?stateInterval .
+        ?stateInterval  a                                             <http://purl.obolibrary.org/obo/BFO_0000202> ;
+                        ?instantProp                                  ?instant .
+        BIND(IRI(CONCAT(STR(?state), ?suffix))       AS ?change)
+        BIND(IRI(CONCAT(STR(?change), "_interval"))  AS ?changeInterval)
+      }
+
+  # 7g. Remove the shared ies:Post individual
+  #
+  # The post has been replaced by bearer-specific roles (7e), so the shared
+  # post node and the InPost -> post link are removed. This also stops
+  # ies:isPartOf on the post falling through to BFO_0000132 in rule 100.
+
+  - name: "map_post_cleanup"
+    description: >
+      Delete every triple about an ies:Post that is held in some ies:InPost
+      state, together with the ies:isStateOf links from InPost states to it.
+    enabled: true
+    order: 16
+    query: |
+      DELETE {
+        ?post   ?p             ?o .
+        ?state  ies:isStateOf  ?post .
+      }
+      WHERE {
+        ?post   a              ies:Post .
+        ?state  a              ies:InPost ;
+                ies:isStateOf  ?post .
+        ?post   ?p             ?o .
       }
 
   # 8. Continuant part of — ies:isPartOf between continuants to BFO_0000175

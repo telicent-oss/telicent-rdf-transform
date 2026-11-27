@@ -1,0 +1,63 @@
+@prefix data: <http://example.org/rdf/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+@prefix ies_top: <http://purl.org/ies/top/v0/ont/> .
+@prefix ies_core: <http://purl.org/ies/core/v0/ont/> .
+
+data:barack_obama a ies_core:Person ;
+    rdfs:label "Barack Obama" .
+
+data:jo_biden a ies_core:Person ;
+    rdfs:label "Joe Biden" .
+
+# might be enough to map either Post or replaceablePart;
+data:president_of_USA a ies_admin:Post, ies_core:ReplaceablePart ;
+    rdfs:label "President of USA" .
+
+iso8601:20130120 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2013-01-20"^^xsd:string .
+
+iso8601:20170120 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2017-01-20"^^xsd:string .
+
+iso8601:20210120 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2021-01-20"^^xsd:string .
+
+iso8601:20250120 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2025-01-20"^^xsd:string .
+
+data:barack_obama_second_term_president a ies_admin:InPost ;
+    rdfs:label "Barack Obama 2nd term" ;
+    ies_top:isTemporalPartOf data:barack_obama ;
+    ies_top:isTemporalPartOf data:president_of_USA .
+
+data:barack_obama_second_term_president_start a ies_top:State ;
+    ies_top:isPartOf iso8601:20130120 ;
+    ies_top:isAStartOf data:barack_obama_second_term_president .
+
+data:barack_obama_second_term_president_end a ies_top:State ;
+    ies_top:isPartOf iso8601:20170120 ;
+    ies_top:isAFinishOf data:barack_obama_second_term_president .
+
+data:jo_biden_first_term_president a ies_admin:InPost ;
+    rdfs:label "Joe Biden 1st term" ;
+    ies_top:isTemporalPartOf data:jo_biden ;
+    ies_top:isTemporalPartOf data:president_of_USA ;
+    ies_top:isAStartOf iso8601:20210120 ;
+    ies_top:isAFinishOf iso8601:20250120 .
+
+data:jo_biden_first_term_president_start a ies_top:State ;
+    ies_top:isPartOf iso8601:20210120 ;
+    ies_top:isAStartOf data:jo_biden_first_term_president .
+
+data:jo_biden_first_term_president_end a ies_top:State ;
+    ies_top:isPartOf iso8601:20250120 ;
+    ies_top:isAFinishOf data:jo_biden_first_term_president .
+
+
+
+
+
+
+

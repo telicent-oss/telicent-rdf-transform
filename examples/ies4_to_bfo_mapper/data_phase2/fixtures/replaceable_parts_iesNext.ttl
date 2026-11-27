@@ -1,0 +1,55 @@
+@prefix data: <http://example.org/rdf/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+@prefix ies_top: <http://purl.org/ies/top/v0/ont/> .
+@prefix ies_core: <http://purl.org/ies/core/v0/ont/> .
+
+# event of repairing a table by changing one of its legs as a replaceable part of the table
+
+# table
+data:Table a ies_core:Artefact .
+
+
+# leg A
+data:leg_a a ies_core:Artefact .
+
+data:leg_a_part_of_table a ies_top:State ;
+    ies_top:isTemporalPartOf leg_a ;
+    ies_top:isTemporalPartOf data:Table .
+
+data:leg_a_attached a ies_top:State ; # bounding state .
+    ies_top:isAStartOf data:leg_a_part_of_table ;
+    ies_top:isPartOf iso8601:20241009 .
+
+data:leg_a_removed a ies_top:State ; # bounding state .
+    ies_top:isAFinishOf data:leg_a_part_of_table ;
+    ies_top:isPartOf iso8601:20261009 .
+
+iso8601:20241009 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2024-10-09"^^xsd:string .
+
+iso8601:20261009 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2026-10-09"^^xsd:string .
+
+# leg B
+
+data:leg_b a ies_core:Artefact .
+
+data:leg_b_part_of_table a ies_top:State ; # installed state .
+    ies_top:isTemporalPartOf data:leg_b ;
+    ies_top:isTemporalPartOf data:Table .
+
+data:leg_b_attached a ies_top:State ; # bounding state .
+    ies_core:isAStartOf data:leg_b_part_of_table ;
+    ies_top:isPartOf iso8601:20261209 .
+
+data:leg_b_removed a ies_top:State ; # bounding state .
+    ies_top:isEndOf data:leg_b_part_of_table ;
+    ies_top:isPartOf iso8601:20261212 .
+
+iso8601:20261209 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2026-12-09"^^xsd:string .
+
+iso8601:20261212 a ies_core:ParticularPeriod ;
+    ies_core:iso8601PeriodRepresentation "2026-12-12"^^xsd:string .

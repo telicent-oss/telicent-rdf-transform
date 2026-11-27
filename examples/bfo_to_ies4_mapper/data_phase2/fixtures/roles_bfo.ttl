@@ -1,0 +1,180 @@
+@prefix data:    <http://example.org/rdf/data/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix cco:     <https://www.commoncoreontologies.org/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+
+# BFO-native roles — same example as ies4_to_bfo_mapper/data_phase2/fixtures/roles_ies4.ttl
+#
+# Pattern (BFO 2020 + one CCO relation):
+#   person   bearer of (BFO_0000196)                 role        — one bearer per role
+#   role     participates in (BFO_0000056)           InPost / gain / loss process
+#   (the person is linked to the role only by bearer of — it does not participate
+#    in the InPost / gain / loss processes)
+#   role     has organizational context (cco:ont00001992)  organisation (object aggregate)
+#   InPost process occupies temporal region (BFO_0000199)  temporal interval with first/last instant
+#   boundary temporal part of (BFO_0000139)          InPost process, occupying a temporal instant
+#   gain / loss of role  occupies temporal region (BFO_0000199)  a temporal interval that meets
+#            the InPost process at its instants (no new time points):
+#              gain interval has last instant  (BFO_0000224) = InPost first instant
+#              loss interval has first instant (BFO_0000222) = InPost last instant
+#
+# The IES post "Head of Cardio" is held by Anne and by Fred, so in BFO it is two
+# roles (head_of_cardio_anne, head_of_cardio_fred), both with St. Mary's as
+# organisational context.
+
+
+# ---------------------------------------------------------------------------
+# Joe Biden — President of USA
+# ---------------------------------------------------------------------------
+
+data:jo_biden                a    obo:BFO_0000030 ;  # object
+    rdfs:label               "Joe Biden" ;
+    obo:BFO_0000196          data:president_of_USA_jo_biden .  # bearer of
+
+data:president_of_USA_jo_biden a  obo:BFO_0000023 ;  # role
+    rdfs:label               "President of USA" ;
+    obo:BFO_0000056          data:jo_biden_first_term_president ,               # participates in
+                             data:jo_biden_first_term_president_gain_of_role ,
+                             data:jo_biden_first_term_president_loss_of_role .
+
+# InPost process
+data:jo_biden_first_term_president a obo:BFO_0000015 ;  # process
+    rdfs:label               "Joe Biden 1st term" ;
+    obo:BFO_0000199          data:jo_biden_first_term_president_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000222          iso8601:20210120 ;  # has first instant
+    obo:BFO_0000224          iso8601:20250120 .  # has last instant
+
+data:jo_biden_first_term_president_start a obo:BFO_0000035 ;  # process boundary
+    obo:BFO_0000139          data:jo_biden_first_term_president ;  # temporal part of
+    obo:BFO_0000199          iso8601:20210120 .  # occupies temporal region
+
+data:jo_biden_first_term_president_end a obo:BFO_0000035 ;  # process boundary
+    obo:BFO_0000139          data:jo_biden_first_term_president ;  # temporal part of
+    obo:BFO_0000199          iso8601:20250120 .  # occupies temporal region
+
+# gain of role
+data:jo_biden_first_term_president_gain_of_role a obo:BFO_0000015 ;  # process
+    obo:BFO_0000199          data:jo_biden_first_term_president_gain_of_role_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president_gain_of_role_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000224          iso8601:20210120 .  # has last instant = InPost first instant
+
+# loss of role
+data:jo_biden_first_term_president_loss_of_role a obo:BFO_0000015 ;  # process
+    obo:BFO_0000199          data:jo_biden_first_term_president_loss_of_role_interval .  # occupies temporal region
+
+data:jo_biden_first_term_president_loss_of_role_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000222          iso8601:20250120 .  # has first instant = InPost last instant
+
+
+# ---------------------------------------------------------------------------
+# St. Mary's Hospital — organisational context
+# ---------------------------------------------------------------------------
+
+data:st_marrys_hospital      a    obo:BFO_0000027 ;  # object aggregate
+    rdfs:label               "St.Mary's Hospital" .
+
+
+# ---------------------------------------------------------------------------
+# Anne — Head of Cardio
+# ---------------------------------------------------------------------------
+
+data:anne                    a    obo:BFO_0000030 ;  # object
+    rdfs:label               "Anne" ;
+    obo:BFO_0000196          data:head_of_cardio_anne .  # bearer of
+
+data:head_of_cardio_anne     a    obo:BFO_0000023 ;  # role
+    rdfs:label               "Head of Cardio at St.Mary's" ;
+    cco:ont00001992          data:st_marrys_hospital ;  # has organizational context
+    obo:BFO_0000056          data:anne_head_of_cardio ,                # participates in
+                             data:anne_head_of_cardio_gain_of_role ,
+                             data:anne_head_of_cardio_loss_of_role .
+
+# InPost process
+data:anne_head_of_cardio     a    obo:BFO_0000015 ;  # process
+    rdfs:label               "Anne - Head of Cardio" ;
+    obo:BFO_0000199          data:anne_head_of_cardio_interval .  # occupies temporal region
+
+data:anne_head_of_cardio_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000222          iso8601:20230120 ;  # has first instant
+    obo:BFO_0000224          iso8601:20250112 .  # has last instant
+
+data:anne_head_of_cardio_start a  obo:BFO_0000035 ;  # process boundary
+    obo:BFO_0000139          data:anne_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199          iso8601:20230120 .  # occupies temporal region
+
+data:anne_head_of_cardio_end a    obo:BFO_0000035 ;  # process boundary
+    obo:BFO_0000139          data:anne_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199          iso8601:20250112 .  # occupies temporal region
+
+# gain of role
+data:anne_head_of_cardio_gain_of_role a obo:BFO_0000015 ;  # process
+    obo:BFO_0000199          data:anne_head_of_cardio_gain_of_role_interval .  # occupies temporal region
+
+data:anne_head_of_cardio_gain_of_role_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000224          iso8601:20230120 .  # has last instant = InPost first instant
+
+# loss of role
+data:anne_head_of_cardio_loss_of_role a obo:BFO_0000015 ;  # process
+    obo:BFO_0000199          data:anne_head_of_cardio_loss_of_role_interval .  # occupies temporal region
+
+data:anne_head_of_cardio_loss_of_role_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000222          iso8601:20250112 .  # has first instant = InPost last instant
+
+
+# ---------------------------------------------------------------------------
+# Fred — Head of Cardio (only the end of tenure is known)
+# ---------------------------------------------------------------------------
+
+data:fred                    a    obo:BFO_0000030 ;  # object
+    rdfs:label               "Fred" ;
+    obo:BFO_0000196          data:head_of_cardio_fred .  # bearer of
+
+data:head_of_cardio_fred     a    obo:BFO_0000023 ;  # role
+    rdfs:label               "Head of Cardio at St.Mary's" ;
+    cco:ont00001992          data:st_marrys_hospital ;  # has organizational context
+    obo:BFO_0000056          data:fred_head_of_cardio ,                # participates in
+                             data:fred_head_of_cardio_loss_of_role .
+
+# InPost process
+data:fred_head_of_cardio     a    obo:BFO_0000015 ;  # process
+    rdfs:label               "Fred - Head of Cardio" ;
+    obo:BFO_0000199          data:fred_head_of_cardio_interval .  # occupies temporal region
+
+data:fred_head_of_cardio_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000224          iso8601:20250124 .  # has last instant
+
+data:fred_head_of_cardio_end a    obo:BFO_0000035 ;  # process boundary
+    obo:BFO_0000139          data:fred_head_of_cardio ;  # temporal part of
+    obo:BFO_0000199          iso8601:20250124 .  # occupies temporal region
+
+# loss of role
+data:fred_head_of_cardio_loss_of_role a obo:BFO_0000015 ;  # process
+    obo:BFO_0000199          data:fred_head_of_cardio_loss_of_role_interval .  # occupies temporal region
+
+data:fred_head_of_cardio_loss_of_role_interval a obo:BFO_0000202 ;  # temporal interval
+    obo:BFO_0000222          iso8601:20250124 .  # has first instant = InPost last instant
+
+
+# ---------------------------------------------------------------------------
+# Temporal instants
+# ---------------------------------------------------------------------------
+
+iso8601:20210120             a    obo:BFO_0000203 ;  # temporal instant
+    rdfs:label               "2021-01-20"^^xsd:string .
+
+iso8601:20230120             a    obo:BFO_0000203 ;  # temporal instant
+    rdfs:label               "2023-01-20"^^xsd:string .
+
+iso8601:20250112             a    obo:BFO_0000203 ;  # temporal instant
+    rdfs:label               "2025-01-12"^^xsd:string .
+
+iso8601:20250120             a    obo:BFO_0000203 ;  # temporal instant
+    rdfs:label               "2025-01-20"^^xsd:string .
+
+iso8601:20250124             a    obo:BFO_0000203 ;  # temporal instant
+    rdfs:label               "2025-01-24"^^xsd:string .

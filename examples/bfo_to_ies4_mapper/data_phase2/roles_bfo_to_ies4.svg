@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2520" height="1460" viewBox="0 0 2520 1460" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+<style>
+.n{fill:#fff;font-size:12.5px;font-weight:bold;text-anchor:middle}
+.t{fill:#e8d9a8;font-size:11px;text-anchor:middle}
+.e{font-size:11.5px}
+.lit{font-size:13px;font-weight:bold;text-anchor:middle;fill:#222}
+.h1{font-size:22px;font-weight:bold;fill:#222}
+.h2{font-size:17px;font-weight:bold;fill:#222}
+.lg{font-size:13px;fill:#222}
+</style>
+</defs>
+<rect width="2520" height="1460" fill="#f4f4f6"/>
+<rect x="15" y="60" width="1300" height="1080" rx="10" fill="#ece6ee" stroke="#999"/><text x="30" y="95" class="h2">BFO 2020 input (roles_bfo.ttl)</text>
+<rect x="1345" y="60" width="1160" height="1080" rx="10" fill="#e6ecef" stroke="#999"/><text x="1360" y="95" class="h2">IES4 output (roles_bfo_ies.ttl)</text>
+<text x="30" y="45" class="h1">Roles: BFO 2020 → IES4 — Anne as Head of Cardio at St. Mary&#x27;s (native BFO roles_bfo.ttl)</text>
+<path d="M1316,600 L1342,600" stroke="#555" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="25.0" y="200" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="145" y="223" class="n">st_marrys_hospital</text>
+<text x="145" y="243" class="t">object aggregate · BFO_0000027</text>
+<rect x="355.0" y="200" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="475" y="223" class="n">head_of_cardio_anne</text>
+<text x="475" y="243" class="t">role · BFO_0000023</text>
+<rect x="685.0" y="200" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="805" y="223" class="n">anne</text>
+<text x="805" y="243" class="t">object · BFO_0000030</text>
+<rect x="25.0" y="490" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="145" y="513" class="n">anne_head_of_cardio_gain_of_role</text>
+<text x="145" y="533" class="t">process · BFO_0000015</text>
+<rect x="520.0" y="490" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="640.0" y="513" class="n">anne_head_of_cardio</text>
+<text x="640.0" y="533" class="t">process · BFO_0000015</text>
+<rect x="1015.0" y="490" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="1135" y="513" class="n">anne_head_of_cardio_loss_of_role</text>
+<text x="1135" y="533" class="t">process · BFO_0000015</text>
+<rect x="25.0" y="700" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="145" y="723" class="n">…gain_of_role_interval</text>
+<text x="145" y="743" class="t">temporal interval · BFO_0000202</text>
+<rect x="520.0" y="700" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="640.0" y="723" class="n">anne_head_of_cardio_interval</text>
+<text x="640.0" y="743" class="t">temporal interval · BFO_0000202</text>
+<rect x="1015.0" y="700" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="1135" y="723" class="n">…loss_of_role_interval</text>
+<text x="1135" y="743" class="t">temporal interval · BFO_0000202</text>
+<rect x="25.0" y="910" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="145" y="933" class="n">anne_head_of_cardio_start</text>
+<text x="145" y="953" class="t">process boundary · BFO_0000035</text>
+<rect x="355.0" y="910" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="475" y="933" class="n">iso8601:20230120</text>
+<text x="475" y="953" class="t">temporal instant · BFO_0000203</text>
+<rect x="685.0" y="910" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="805" y="933" class="n">iso8601:20250112</text>
+<text x="805" y="953" class="t">temporal instant · BFO_0000203</text>
+<rect x="1015.0" y="910" width="240" height="56" rx="7" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/>
+<text x="1135" y="933" class="n">anne_head_of_cardio_end</text>
+<text x="1135" y="953" class="t">process boundary · BFO_0000035</text>
+<path d="M475,966 L475,1016" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#arr)"/>
+<text x="475" y="1036" class="lit">&quot;2023-01-20&quot;</text>
+<path d="M805,966 L805,1016" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#arr)"/>
+<text x="805" y="1036" class="lit">&quot;2025-01-12&quot;</text>
+<path d="M355.0,228.0 L265.0,228.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310.0" y="166" class="e" text-anchor="middle" fill="#222">has organizational context</text>
+<text x="310.0" y="180" class="e" text-anchor="middle" fill="#222">(cco:ont00001992)</text>
+<path d="M685.0,228.0 L595.0,228.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="640.0" y="166" class="e" text-anchor="middle" fill="#222">bearer of</text>
+<text x="640.0" y="180" class="e" text-anchor="middle" fill="#222">(BFO_0000196)</text>
+<path d="M475,256 L475,326 M145,326 L1135,326" stroke="#7b3294" stroke-width="1.6" fill="none"/>
+<path d="M145,326 L145,490" fill="none" stroke="#7b3294" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M640.0,326 L640.0,490" fill="none" stroke="#7b3294" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M1135,326 L1135,490" fill="none" stroke="#7b3294" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="155" y="318" class="e" text-anchor="start" fill="#7b3294">role participates in (BFO_0000056)</text>
+<path d="M145,546 L145,700" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="153" y="606" class="e" text-anchor="start" fill="#222">occupies temporal</text>
+<text x="153" y="620" class="e" text-anchor="start" fill="#222">region (BFO_0000199)</text>
+<path d="M640.0,546 L640.0,700" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="648.0" y="606" class="e" text-anchor="start" fill="#222">occupies temporal</text>
+<text x="648.0" y="620" class="e" text-anchor="start" fill="#222">region (BFO_0000199)</text>
+<path d="M1135,546 L1135,700" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1143" y="606" class="e" text-anchor="start" fill="#222">occupies temporal</text>
+<text x="1143" y="620" class="e" text-anchor="start" fill="#222">region (BFO_0000199)</text>
+<path d="M580.0,756 L505,910" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M700.0,756 L775,910" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="640.0" y="861" class="e" text-anchor="middle">← has first instant (BFO_0000222)</text>
+<text x="640.0" y="877" class="e" text-anchor="middle">has last instant (BFO_0000224) →</text>
+<path d="M245.0,756 L395.0,910" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="235.0" y="786" class="e" text-anchor="end" fill="#222">has last instant</text>
+<text x="235.0" y="800" class="e" text-anchor="end" fill="#222">(BFO_0000224)</text>
+<path d="M1035.0,756 L885.0,910" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1045.0" y="786" class="e" text-anchor="start" fill="#222">has first instant</text>
+<text x="1045.0" y="800" class="e" text-anchor="start" fill="#222">(BFO_0000222)</text>
+<path d="M265.0,938.0 L355.0,938.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310.0" y="988" class="e" text-anchor="middle" fill="#222">occupies temporal</text>
+<text x="310.0" y="1002" class="e" text-anchor="middle" fill="#222">region (BFO_0000199)</text>
+<path d="M1015.0,938.0 L925.0,938.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="970.0" y="988" class="e" text-anchor="middle" fill="#222">occupies temporal</text>
+<text x="970.0" y="1002" class="e" text-anchor="middle" fill="#222">region (BFO_0000199)</text>
+<path d="M45.0,910 L45.0,851 L480.0,851 L480.0,566 L540.0,546" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="53.0" y="896" class="e" text-anchor="start">temporal part of (BFO_0000139)</text>
+<path d="M1235.0,910 L1235.0,851 L800.0,851 L800.0,566 L740.0,546" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1227.0" y="896" class="e" text-anchor="end">temporal part of (BFO_0000139)</text>
+<rect x="1370.0" y="200" width="240" height="56" rx="7" fill="#2f4858" stroke="#222" stroke-width="1.5"/>
+<text x="1490" y="223" class="n">anne</text>
+<text x="1490" y="243" class="t">ies:Entity (rule 100)</text>
+<rect x="1660.0" y="200" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1780" y="223" class="n">head_of_cardio_anne</text>
+<text x="1780" y="243" class="t">ies:Post</text>
+<rect x="1950.0" y="200" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="2070" y="223" class="n">st_marrys_hospital</text>
+<text x="2070" y="243" class="t">ies:Organisation</text>
+<rect x="1370.0" y="400" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1490" y="423" class="n">anne_head_of_cardio</text>
+<text x="1490" y="443" class="t">ies:InPost</text>
+<rect x="1660.0" y="400" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1780" y="423" class="n">…gain_of_role_head_of_cardio_anne</text>
+<text x="1780" y="443" class="t">ies:EventParticipant</text>
+<rect x="1950.0" y="400" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="2070" y="423" class="n">…loss_of_role_head_of_cardio_anne</text>
+<text x="2070" y="443" class="t">ies:EventParticipant</text>
+<rect x="1370.0" y="600" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1490" y="623" class="n">anne_head_of_cardio_start</text>
+<text x="1490" y="643" class="t">ies:BoundingState</text>
+<rect x="1660.0" y="600" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1780" y="623" class="n">anne_head_of_cardio_gain_of_role</text>
+<text x="1780" y="643" class="t">ies:Event</text>
+<rect x="1950.0" y="600" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="2070" y="623" class="n">anne_head_of_cardio_loss_of_role</text>
+<text x="2070" y="643" class="t">ies:Event</text>
+<rect x="2240.0" y="600" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="2360" y="623" class="n">anne_head_of_cardio_end</text>
+<text x="2360" y="643" class="t">ies:BoundingState</text>
+<rect x="1515.0" y="810" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="1635.0" y="833" class="n">iso8601:20230120</text>
+<text x="1635.0" y="853" class="t">ies:ParticularPeriod</text>
+<rect x="2095.0" y="810" width="240" height="56" rx="7" fill="#2f4858" stroke="#e0b040" stroke-width="4"/>
+<text x="2215.0" y="833" class="n">iso8601:20250112</text>
+<text x="2215.0" y="853" class="t">ies:ParticularPeriod</text>
+<path d="M1635.0,866 L1635.0,916" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#arr)"/>
+<text x="1635.0" y="936" class="lit">&quot;2023-01-20&quot;</text>
+<path d="M2215.0,866 L2215.0,916" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6,5" marker-end="url(#arr)"/>
+<text x="2215.0" y="936" class="lit">&quot;2025-01-12&quot;</text>
+<path d="M1900.0,228.0 L1950.0,228.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1925.0" y="190" class="e" text-anchor="middle" fill="#222">ies:isPartOf</text>
+<path d="M1490,400 L1490,256" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1482" y="336" class="e" text-anchor="end" fill="#222">ies:isStateOf</text>
+<path d="M1580.0,400 L1690.0,256" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1600.0" y="371" class="e" text-anchor="start" fill="#222">ies:isStateOf</text>
+<path d="M1780,400 L1780,256" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1788" y="306" class="e" text-anchor="start" fill="#222">ies:isParticipationOf</text>
+<path d="M1980.0,400 L1870.0,256" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1990.0" y="346" class="e" text-anchor="start" fill="#222">ies:isParticipationOf</text>
+<path d="M1780,456 L1780,600" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1788" y="536" class="e" text-anchor="start" fill="#222">ies:isParticipantIn</text>
+<path d="M2070,456 L2070,600" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="2078" y="536" class="e" text-anchor="start" fill="#222">ies:isParticipantIn</text>
+<path d="M1490,600 L1490,456" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1482" y="536" class="e" text-anchor="end" fill="#222">ies:isStartOf</text>
+<path d="M2360,600 L2360,496 L1590.0,496 L1590.0,456" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="2352" y="488" class="e" text-anchor="end" fill="#222">ies:isEndOf</text>
+<path d="M1490,656 L1555.0,810" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1482" y="736" class="e" text-anchor="end" fill="#222">ies:inPeriod</text>
+<path d="M1780,656 L1715.0,810" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="1788" y="736" class="e" text-anchor="start" fill="#222">ies:inPeriod</text>
+<path d="M2070,656 L2135.0,810" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="2062" y="736" class="e" text-anchor="end" fill="#222">ies:inPeriod</text>
+<path d="M2360,656 L2295.0,810" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="2368" y="736" class="e" text-anchor="start" fill="#222">ies:inPeriod</text>
+<text x="40" y="1200" class="h2">Mapping summary (BFO 2020 → IES4)</text>
+<text x="40" y="1230" class="lg" font-weight="bold">role (BFO_0000023)</text>
+<text x="330" y="1230" class="lg">→ ies:Post — one per BFO role (no merging into a shared post)</text>
+<text x="1960" y="1230" class="lg" fill="#666">rule 0e (new)</text>
+<text x="40" y="1256" class="lg" font-weight="bold">has organizational context</text>
+<text x="330" y="1256" class="lg">→ post ies:isPartOf organisation; organisation typed ies:Organisation (range of cco:ont00001992)</text>
+<text x="1960" y="1256" class="lg" fill="#666">rule 0e (new)</text>
+<text x="40" y="1282" class="lg" font-weight="bold">InPost process + bearer of</text>
+<text x="330" y="1282" class="lg">→ ies:InPost, ies:isStateOf the bearer and the post (bearer of is not kept)</text>
+<text x="1960" y="1282" class="lg" fill="#666">rule 0d (new)</text>
+<text x="40" y="1308" class="lg" font-weight="bold">process boundaries</text>
+<text x="330" y="1308" class="lg">→ ies:BoundingState, ies:isStartOf / ies:isEndOf the InPost, ies:inPeriod the instant</text>
+<text x="1960" y="1308" class="lg" fill="#666">rule 0b (new)</text>
+<text x="40" y="1334" class="lg" font-weight="bold">temporal instants</text>
+<text x="330" y="1334" class="lg">→ ies:ParticularPeriod, ies:iso8601PeriodRepresentation</text>
+<text x="1960" y="1334" class="lg" fill="#666">rule 0c (new)</text>
+<text x="40" y="1360" class="lg" font-weight="bold">gain / loss of role</text>
+<text x="330" y="1360" class="lg">→ ies:Event, ies:inPeriod the instant it meets; ies:EventParticipant for the role</text>
+<text x="1960" y="1360" class="lg" fill="#666">rule 0a (new)</text>
+<text x="40" y="1386" class="lg" font-weight="bold">bearer (object)</text>
+<text x="330" y="1386" class="lg">→ ies:Entity — not assumed to be ies:Person (InPost is a state of any ResponsibleActor)</text>
+<text x="1960" y="1386" class="lg" fill="#666">rule 100 (existing)</text>
+<rect x="2140" y="1185" width="40" height="22" rx="4" fill="#2f4858" stroke="#e0b040" stroke-width="4"/><text x="2190" y="1202" class="lg">created by the role rule (0a–0e)</text>
+<rect x="2140" y="1220" width="40" height="22" rx="4" fill="#2f4858" stroke="#222" stroke-width="1.5"/><text x="2190" y="1237" class="lg">existing generic rule</text>
+<rect x="2140" y="1255" width="40" height="22" rx="4" fill="#4a1f4f" stroke="#222" stroke-width="1.5"/><text x="2190" y="1272" class="lg">BFO 2020</text>
+<text x="2140" y="1307" class="lg" fill="#c0392b">- - → rdfs:label / iso8601 literal</text>
+</svg>

@@ -1,0 +1,96 @@
+# but differ in optionality wrt dependent continuant. 
+# As you mentioned, it is likely the participation pattern / replaceable part pattern will work similarly, 
+# the distinguishing feature of functionality is non-optionality wrt its continuant. 
+# A BFO function isn’t the 4D class of objects that have that function, but is a
+# projection/stratification/abstraction of the aspect of those objects in performing the function. 
+# Therefore there is an alignment between bfo:function and ies:class-of-object. 
+# The extent of the class is not of concern (ies doesn’t specify, but it is there in principle) 
+# and bfo doesn’t recognise it. The mapping from class to function in direction ies->bfo
+# could be read as “all members have…” and in reverse as “defining feature of…”  (or similar). 
+
+@prefix data: <http://example.org/rdf/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+
+
+data:jo_biden a ies:Person ;
+    rdfs:label "Joe Biden" .
+
+# might be enough to map either Post or replaceablePart;
+data:president_of_USA a ies:Post, ies:ReplaceablePart ;
+    rdfs:label "President of USA" .
+
+iso8601:20210120 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2021-01-20"^^xsd:string .
+
+iso8601:20250120 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-20"^^xsd:string .
+
+
+data:jo_biden_first_term_president a ies:InPost ;
+    rdfs:label "Joe Biden 1st term" ;
+    ies:isStateOf data:jo_biden ;
+    ies:isStateOf data:president_of_USA .
+
+data:jo_biden_first_term_president_start a ies:BoundingState ;
+    ies:inPeriod iso8601:20210120 ;
+    ies:isStartOf data:jo_biden_first_term_president .
+
+data:jo_biden_first_term_president_end a ies:BoundingState ;
+    ies:inPeriod iso8601:20250120 ;
+    ies:isEndOf data:jo_biden_first_term_president .
+
+
+# Anne 
+data:anne a ies:Person ;
+    rdfs:label "Anne" .
+
+data:head_of_cardio a ies:Post, ies:ReplaceablePart ;
+    rdfs:label "Head of Cardio at St.Mary's" ;
+    ies:isPartOf data:st_marrys_hospital .
+
+data:st_marrys_hospital a ies:Organisation ;
+    rdfs:label "St.Mary's Hospital" .
+
+iso8601:20230120 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2023-01-20"^^xsd:string .
+
+iso8601:20250112 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-12"^^xsd:string .
+
+data:anne_head_of_cardio a ies:InPost ;
+    rdfs:label "Anne - Head of Cardio" ;
+    ies:isStateOf data:anne ;
+    ies:isStateOf data:head_of_cardio .
+
+data:anne_head_of_cardio_start a ies:BoundingState ;
+    ies:inPeriod iso8601:20230120 ;
+    ies:isStartOf data:anne_head_of_cardio .
+
+data:anne_head_of_cardio_end a ies:BoundingState ;
+    ies:inPeriod iso8601:20250112 ;
+    ies:isEndOf data:anne_head_of_cardio .
+
+# Fred
+data:fred a ies:Person ;
+    rdfs:label "Fred" .
+
+
+iso8601:20250124 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-24"^^xsd:string .
+
+
+data:fred_head_of_cardio a ies:InPost ;
+    rdfs:label "Fred - Head of Cardio" ;
+    ies:isStateOf data:fred ;
+    ies:isStateOf data:head_of_cardio .
+
+
+data:fred_head_of_cardio_end a ies:BoundingState ;
+    ies:inPeriod iso8601:20250124 ;
+    ies:isEndOf data:fred_head_of_cardio .
+
+
+

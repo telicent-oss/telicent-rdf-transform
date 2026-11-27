@@ -1,0 +1,113 @@
+@prefix data: <http://example.org/rdf/data/> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:anne_head_of_cardio_end a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20250112> ;
+    ies:isEndOf data:anne_head_of_cardio .
+
+data:anne_head_of_cardio_gain_of_role_head_of_cardio_anne a ies:EventParticipant ;
+    ies:isParticipantIn data:anne_head_of_cardio_gain_of_role ;
+    ies:isParticipationOf data:head_of_cardio_anne .
+
+data:anne_head_of_cardio_loss_of_role_head_of_cardio_anne a ies:EventParticipant ;
+    ies:isParticipantIn data:anne_head_of_cardio_loss_of_role ;
+    ies:isParticipationOf data:head_of_cardio_anne .
+
+data:anne_head_of_cardio_start a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20230120> ;
+    ies:isStartOf data:anne_head_of_cardio .
+
+data:fred_head_of_cardio_end a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20250124> ;
+    ies:isEndOf data:fred_head_of_cardio .
+
+data:fred_head_of_cardio_loss_of_role_head_of_cardio_fred a ies:EventParticipant ;
+    ies:isParticipantIn data:fred_head_of_cardio_loss_of_role ;
+    ies:isParticipationOf data:head_of_cardio_fred .
+
+data:jo_biden_first_term_president_end a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20250120> ;
+    ies:isEndOf data:jo_biden_first_term_president .
+
+data:jo_biden_first_term_president_gain_of_role_president_of_USA_jo_biden a ies:EventParticipant ;
+    ies:isParticipantIn data:jo_biden_first_term_president_gain_of_role ;
+    ies:isParticipationOf data:president_of_USA_jo_biden .
+
+data:jo_biden_first_term_president_loss_of_role_president_of_USA_jo_biden a ies:EventParticipant ;
+    ies:isParticipantIn data:jo_biden_first_term_president_loss_of_role ;
+    ies:isParticipationOf data:president_of_USA_jo_biden .
+
+data:jo_biden_first_term_president_start a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20210120> ;
+    ies:isStartOf data:jo_biden_first_term_president .
+
+data:anne a ies:Entity ;
+    rdfs:label "Anne" .
+
+data:anne_head_of_cardio_gain_of_role a ies:Event ;
+    ies:inPeriod <http://iso.org/iso8601#20230120> .
+
+data:anne_head_of_cardio_loss_of_role a ies:Event ;
+    ies:inPeriod <http://iso.org/iso8601#20250112> .
+
+data:fred a ies:Entity ;
+    rdfs:label "Fred" .
+
+data:fred_head_of_cardio a ies:InPost ;
+    rdfs:label "Fred - Head of Cardio" ;
+    ies:isStateOf data:fred,
+        data:head_of_cardio_fred .
+
+data:fred_head_of_cardio_loss_of_role a ies:Event ;
+    ies:inPeriod <http://iso.org/iso8601#20250124> .
+
+data:jo_biden a ies:Entity ;
+    rdfs:label "Joe Biden" .
+
+data:jo_biden_first_term_president_gain_of_role a ies:Event ;
+    ies:inPeriod <http://iso.org/iso8601#20210120> .
+
+data:jo_biden_first_term_president_loss_of_role a ies:Event ;
+    ies:inPeriod <http://iso.org/iso8601#20250120> .
+
+data:anne_head_of_cardio a ies:InPost ;
+    rdfs:label "Anne - Head of Cardio" ;
+    ies:isStateOf data:anne,
+        data:head_of_cardio_anne .
+
+data:head_of_cardio_fred a ies:Post ;
+    rdfs:label "Head of Cardio at St.Mary's" ;
+    ies:isPartOf data:st_marrys_hospital .
+
+data:jo_biden_first_term_president a ies:InPost ;
+    rdfs:label "Joe Biden 1st term" ;
+    ies:isStateOf data:jo_biden,
+        data:president_of_USA_jo_biden .
+
+data:st_marrys_hospital a ies:Organisation ;
+    rdfs:label "St.Mary's Hospital" .
+
+<http://iso.org/iso8601#20210120> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2021-01-20"^^xsd:string .
+
+<http://iso.org/iso8601#20230120> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2023-01-20"^^xsd:string .
+
+<http://iso.org/iso8601#20250112> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-12"^^xsd:string .
+
+<http://iso.org/iso8601#20250120> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-20"^^xsd:string .
+
+<http://iso.org/iso8601#20250124> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2025-01-24"^^xsd:string .
+
+data:head_of_cardio_anne a ies:Post ;
+    rdfs:label "Head of Cardio at St.Mary's" ;
+    ies:isPartOf data:st_marrys_hospital .
+
+data:president_of_USA_jo_biden a ies:Post ;
+    rdfs:label "President of USA" .
+

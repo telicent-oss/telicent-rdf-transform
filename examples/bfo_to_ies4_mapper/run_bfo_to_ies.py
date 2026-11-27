@@ -19,10 +19,12 @@ def main():
     # input_file = "process.ttl"
     # input_file = "info_content_entity.ttl"
     # input_file = "object_material_entity.ttl"
-    input_file = "temporal_region.ttl"
+    # input_file = "temporal_region.ttl"
+    # input_file = "replaceable_parts_bfo.ttl"
+    input_file = "roles_bfo.ttl"
 
-    input_path = script_dir / "data/fixtures" / input_file
-    output_path = script_dir / "data/golden"/ input_file.replace(".ttl", "_ies.ttl")
+    input_path = script_dir / "data_phase2/fixtures" / input_file
+    output_path = script_dir / "data_phase2/golden"/ input_file.replace(".ttl", "_ies.ttl")
 
     # Load configuration
     config = MapperConfig.from_yaml(str(config_path))

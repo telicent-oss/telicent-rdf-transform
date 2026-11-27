@@ -1,0 +1,21 @@
+@prefix data: <http://example.org/rdf/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+
+
+
+data:apple a ies:Asset ;
+    rdfs:label "Apple" .
+
+data:apple_red a ies:AssetState ;
+    rdfs:label "Red Apple" ;
+    ies:isStateOf data:apple ;
+    ies:inPeriod iso8601:20240909 .
+
+data:apple_green a ies:AssetState ;
+    rdfs:label "Green Apple" ;
+    ies:isStateOf data:apple ;
+    ies:inPeriod iso8601:20241009 .
+

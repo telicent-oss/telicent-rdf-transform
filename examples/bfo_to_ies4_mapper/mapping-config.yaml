@@ -15,6 +15,158 @@ mapping_file_format: text/turtle
 
 queries:
 
+  # 0. Roles — BFO role pattern back to IES Post / InPost
+  #
+  # Matches only the role pattern (see ies4_to_bfo_mapper rules 7e-7g):
+  #   bearer   BFO_0000196 bearer of           role (BFO_0000023)
+  #   role     BFO_0000056 participates in     InPost process (has process boundaries)
+  #   role     BFO_0000056 participates in     gain / loss of role processes
+  #   role     cco:ont00001992 has organizational context  organisation
+  #
+  # Produces (one ies:Post per BFO role, since a BFO role has a single bearer):
+  #   role            -> ies:Post, ies:isPartOf organisation
+  #   organisation    -> ies:Organisation (range of cco:ont00001992 is cco:Organization)
+  #   InPost process  -> ies:InPost, ies:isStateOf bearer and post
+  #   boundaries      -> ies:BoundingState, ies:isStartOf / ies:isEndOf, ies:inPeriod
+  #   instants        -> ies:ParticularPeriod with ies:iso8601PeriodRepresentation
+  #   gain / loss     -> ies:Event, ies:inPeriod the InPost instant it meets,
+  #                      with an ies:EventParticipant for the role
+  # bearer of is not kept: in IES it is expressed by the InPost being a state
+  # of both the bearer and the post. The bearer itself is left to rule 100.
+  #
+  # Runs before rule 6 so role participations are not turned into generic
+  # _attendance nodes. Updates run in sequence.
+
+  - name: "unmap_roles"
+    description: >
+      Map the BFO role pattern (bearer of, role participating in a process with
+      process boundaries, gain / loss of role, has organizational context) back
+      to the IES Post / InPost / BoundingState / ParticularPeriod pattern.
+    enabled: true
+    order: 0
+    query: |
+      # 0a. Gain / loss of role -> ies:Event, ies:inPeriod the instant it meets
+      DELETE {
+        ?change          a                obo:BFO_0000015 .
+        ?change          obo:BFO_0000199  ?changeInterval .
+        ?changeInterval  a                obo:BFO_0000202 .
+        ?changeInterval  ?meetProp        ?instant .
+        ?role            obo:BFO_0000056  ?change .
+      }
+      INSERT {
+        ?change          a                      ies:Event .
+        ?change          ies:inPeriod           ?instant .
+        ?participation   a                      ies:EventParticipant .
+        ?participation   ies:isParticipationOf  ?role .
+        ?participation   ies:isParticipantIn    ?change .
+      }
+      WHERE {
+        VALUES (?meetProp ?stateProp) {
+          (obo:BFO_0000224 obo:BFO_0000222)
+          (obo:BFO_0000222 obo:BFO_0000224)
+        }
+        ?bearer          obo:BFO_0000196  ?role .
+        ?role            a                obo:BFO_0000023 ;
+                         obo:BFO_0000056  ?state , ?change .
+        ?boundary        a                obo:BFO_0000035 ;
+                         obo:BFO_0000139  ?state .
+        ?state           obo:BFO_0000199  ?stateInterval .
+        ?stateInterval   ?stateProp       ?instant .
+        ?change          a                obo:BFO_0000015 ;
+                         obo:BFO_0000199  ?changeInterval .
+        ?changeInterval  a                obo:BFO_0000202 ;
+                         ?meetProp        ?instant .
+        FILTER (?change != ?state)
+        FILTER NOT EXISTS { ?anyBoundary obo:BFO_0000139 ?change . }
+        BIND(IRI(CONCAT(STR(?change), "_", REPLACE(STR(?role), "^.*[/#]", ""))) AS ?participation)
+      };
+
+      # 0b. Process boundaries of the InPost process -> ies:BoundingState
+      DELETE {
+        ?boundary  a                obo:BFO_0000035 .
+        ?boundary  obo:BFO_0000139  ?state .
+        ?boundary  obo:BFO_0000199  ?instant .
+      }
+      INSERT {
+        ?boundary  a             ies:BoundingState .
+        ?boundary  ?boundProp    ?state .
+        ?boundary  ies:inPeriod  ?instant .
+      }
+      WHERE {
+        VALUES (?instantProp ?boundProp) {
+          (obo:BFO_0000222 ies:isStartOf)
+          (obo:BFO_0000224 ies:isEndOf)
+        }
+        ?bearer         obo:BFO_0000196  ?role .
+        ?role           a                obo:BFO_0000023 ;
+                        obo:BFO_0000056  ?state .
+        ?boundary       a                obo:BFO_0000035 ;
+                        obo:BFO_0000139  ?state ;
+                        obo:BFO_0000199  ?instant .
+        ?state          obo:BFO_0000199  ?stateInterval .
+        ?stateInterval  ?instantProp     ?instant .
+      };
+
+      # 0c. Temporal instants used by those boundaries -> ies:ParticularPeriod
+      DELETE {
+        ?instant  a           obo:BFO_0000203 .
+        ?instant  rdfs:label  ?value .
+      }
+      INSERT {
+        ?instant  a                                ies:ParticularPeriod .
+        ?instant  ies:iso8601PeriodRepresentation  ?value .
+      }
+      WHERE {
+        ?boundary  a             ies:BoundingState ;
+                   ies:inPeriod  ?instant .
+        ?instant   a             obo:BFO_0000203 ;
+                   rdfs:label    ?value .
+      };
+
+      # 0d. InPost process -> ies:InPost, state of the bearer and of the post
+      DELETE {
+        ?state   a                obo:BFO_0000015 .
+        ?state   obo:BFO_0000199  ?stateInterval .
+        ?stateInterval ?p         ?o .
+        ?role    obo:BFO_0000056  ?state .
+        ?bearer  obo:BFO_0000196  ?role .
+      }
+      INSERT {
+        ?state  a              ies:InPost .
+        ?state  ies:isStateOf  ?bearer .
+        ?state  ies:isStateOf  ?role .
+      }
+      WHERE {
+        ?bearer    obo:BFO_0000196  ?role .
+        ?role      a                obo:BFO_0000023 ;
+                   obo:BFO_0000056  ?state .
+        ?boundary  a                ies:BoundingState ;
+                   ?boundProp       ?state .
+        VALUES ?boundProp { ies:isStartOf ies:isEndOf }
+        OPTIONAL {
+          ?state          obo:BFO_0000199  ?stateInterval .
+          ?stateInterval  ?p               ?o .
+        }
+      };
+
+      # 0e. Role -> ies:Post; organizational context -> ies:isPartOf ies:Organisation
+      DELETE {
+        ?role  a                obo:BFO_0000023 .
+        ?role  cco:ont00001992  ?org .
+        ?org   a                obo:BFO_0000027 .
+      }
+      INSERT {
+        ?role  a             ies:Post .
+        ?role  ies:isPartOf  ?org .
+        ?org   a             ies:Organisation .
+      }
+      WHERE {
+        ?state  a              ies:InPost ;
+                ies:isStateOf  ?role .
+        ?role   a              obo:BFO_0000023 .
+        OPTIONAL { ?role cco:ont00001992 ?org . }
+      }
+
   # 1. BFO_0000132 where child links only to another process
   #    child is a sub-event, rewrite to ies:isPartOf
 
@@ -131,7 +283,7 @@ queries:
         )) AS ?participation)
       }
 
-  # 6. BFO_0000056 (participates in) to IES  participation 
+  # 6. BFO_0000056 (participates in) to IES reified Participant node
 
   - name: "unmap_participates_in"
     description: >

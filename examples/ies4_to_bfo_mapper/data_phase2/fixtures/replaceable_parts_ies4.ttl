@@ -1,0 +1,73 @@
+@prefix data: <http://example.org/rdf/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix iso8601: <http://iso.org/iso8601#> .
+
+# event of repairing a table by changing one of its legs as a replaceable part of the table
+
+# Table
+data:Table a ies:Asset .
+
+
+
+data:modification_start a ies:BoundingState ;
+    ies:isStartOf data:repair ;
+    ies:inPeriod iso8601:20261009 .
+
+data:modification_end a ies:BoundingState ;
+    ies:isEndOf data:repair ;
+    ies:inPeriod iso8601:20261209 .
+
+data:repair_participant a ies:EventParticipant ;
+    ies:isParticipationOf data:Table ;
+    ies:isParticipantIn data:repair .
+
+iso8601:20261009 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-10-09"^^xsd:string .
+
+iso8601:20261209 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-12-09"^^xsd:string .
+
+# leg A
+data:leg_a a ies:Asset .
+
+data:leg_a_part_of_table a ies:InstalledState ;
+    ies:isStateOf data:leg_a ;
+    ies:isStateOf data:Table .
+
+data:leg_a_attached a ies:BoundingState ;
+    ies:isStartOf data:leg_a_part_of_table ;
+    ies:inPeriod iso8601:20241009 .
+
+data:leg_a_removed a ies:BoundingState ;
+    ies:isEndOf data:leg_a_part_of_table ;
+    ies:inPeriod iso8601:20261009 .
+
+iso8601:20241009 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2024-10-09"^^xsd:string .
+
+iso8601:20261009 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-10-09"^^xsd:string .
+
+# leg B
+
+data:leg_b a ies:Asset .
+
+data:leg_b_part_of_table a ies:InstalledState ;
+    ies:isStateOf data:leg_b ;
+    ies:isStateOf data:Table .
+
+data:leg_b_attached a ies:BoundingState ;
+    ies:isStartOf data:leg_b_part_of_table ;
+    ies:inPeriod iso8601:20261209 .
+
+data:leg_b_removed a ies:BoundingState ;
+    ies:isEndOf data:leg_b_part_of_table ;
+    ies:inPeriod iso8601:20261212 .
+
+iso8601:20261209 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-12-09"^^xsd:string .
+
+iso8601:20261212 a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-12-12"^^xsd:string .

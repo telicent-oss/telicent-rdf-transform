@@ -17,14 +17,15 @@ def main():
     config_path = script_dir / "mapping-config.yaml"
 
     # Choose input file
-    input_file = "person.ttl"
+    # input_file = "replaceable_parts_ies4.ttl"
+    input_file = "roles_ies4.ttl"
     # input_file = "participation.ttl"
     # input_file = "state.ttl"
     # input_file = "time.ttl"
     # input_file = "full_example.ttl"
     # input_file = "person_representations.ttl"
-    input_path = script_dir / "data/fixtures" / input_file
-    output_path = script_dir / "data/golden"/ input_file.replace(".ttl", "_bfo.ttl")
+    input_path = script_dir / "data_phase2/fixtures" / input_file
+    output_path = script_dir / "data_phase2/golden"/ input_file.replace(".ttl", "_bfo.ttl")
 
     # Load configuration
     config = MapperConfig.from_yaml(str(config_path))
