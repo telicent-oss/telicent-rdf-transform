@@ -7,6 +7,7 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix ies:  <http://ies.data.gov.uk/ontology/ies4#> .
 @prefix obo:  <http://purl.obolibrary.org/obo/> .
+@prefix iso8601: <http://iso.org/iso8601#> .
 
 # All IES4 Event subclasses to BFO process (BFO_0000015)
 
@@ -278,3 +279,6 @@ ies:isPartOf
 
 ies:inPeriod
     owl:equivalentProperty obo:BFO_0000066 . # occurs in
+
+ies:Post
+    owl:equivalentClass obo:BFO_0000023 . # role

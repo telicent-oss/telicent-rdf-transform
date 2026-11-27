@@ -1,69 +1,60 @@
 @prefix data: <http://example.org/rdf/data/> .
 @prefix ies: <http://ies.data.gov.uk/ontology/ies4#> .
-@prefix obo: <http://purl.obolibrary.org/obo/> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 data:Table_attendance a ies:EventParticipant ;
     ies:isParticipantIn data:repair ;
     ies:isParticipationOf data:Table .
 
+data:leg_a_attached a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20241009> ;
+    ies:isStartOf data:leg_a_part_of_table .
+
+data:leg_a_removed a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20261009> ;
+    ies:isEndOf data:leg_a_part_of_table .
+
+data:leg_b_attached a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20261209> ;
+    ies:isStartOf data:leg_b_part_of_table .
+
+data:leg_b_removed a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20261212> ;
+    ies:isEndOf data:leg_b_part_of_table .
+
+data:modification_end a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20261209> ;
+    ies:isEndOf data:repair .
+
+data:modification_start a ies:BoundingState ;
+    ies:inPeriod <http://iso.org/iso8601#20261009> ;
+    ies:isStartOf data:repair .
+
 data:leg_a a ies:Entity .
-
-data:leg_a_attached a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:leg_a_part_of_table ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20241009> .
-
-data:leg_a_part_of_table_interval a obo:BFO_0000202 ;
-    obo:BFO_0000222 <http://iso.org/iso8601#20241009> ;
-    obo:BFO_0000224 <http://iso.org/iso8601#20261009> .
-
-data:leg_a_removed a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:leg_a_part_of_table ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20261009> .
 
 data:leg_b a ies:Entity .
 
-data:leg_b_attached a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:leg_b_part_of_table ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20261209> .
+<http://iso.org/iso8601#20241009> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2024-10-09"^^xsd:string .
 
-data:leg_b_removed a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:leg_b_part_of_table ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20261212> .
+<http://iso.org/iso8601#20261212> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-12-12"^^xsd:string .
 
-data:modification_end a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:repair ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20261209> .
+data:leg_a_part_of_table a ies:InstalledState ;
+    ies:isStateOf data:Table,
+        data:leg_a .
 
-data:modification_start a obo:BFO_0000035 ;
-    obo:BFO_0000139 data:repair ;
-    obo:BFO_0000199 <http://iso.org/iso8601#20261009> .
+data:leg_b_part_of_table a ies:InstalledState ;
+    ies:isStateOf data:Table,
+        data:leg_b .
 
-data:repair_interval a obo:BFO_0000202 ;
-    obo:BFO_0000222 <http://iso.org/iso8601#20261009> ;
-    obo:BFO_0000224 <http://iso.org/iso8601#20261209> .
+<http://iso.org/iso8601#20261009> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-10-09"^^xsd:string .
+
+<http://iso.org/iso8601#20261209> a ies:ParticularPeriod ;
+    ies:iso8601PeriodRepresentation "2026-12-09"^^xsd:string .
 
 data:Table a ies:Entity .
 
-data:leg_b_part_of_table_interval a obo:BFO_0000202 ;
-    obo:BFO_0000222 <http://iso.org/iso8601#20261209> ;
-    obo:BFO_0000224 <http://iso.org/iso8601#20261212> .
-
-data:leg_b_part_of_table a ies:Event ;
-    obo:BFO_0000199 data:leg_b_part_of_table_interval .
-
-<http://iso.org/iso8601#20241009> a obo:BFO_0000203 ;
-    rdfs:label "2024-10-09"^^xsd:string .
-
-<http://iso.org/iso8601#20261212> a obo:BFO_0000203 ;
-    rdfs:label "2026-12-12"^^xsd:string .
-
 data:repair a ies:Event .
-
-<http://iso.org/iso8601#20261009> a obo:BFO_0000203 ;
-    rdfs:label "2026-10-09"^^xsd:string .
-
-<http://iso.org/iso8601#20261209> a obo:BFO_0000203 ;
-    rdfs:label "2026-12-09"^^xsd:string .
 

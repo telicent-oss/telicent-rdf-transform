@@ -12,7 +12,8 @@ data:Table              a    obo:BFO_0000040 .  # material entity/ CANNOT BE AN 
   
 # Repair
 data:repair             a    obo:BFO_0000015 ;  # process
-    obo:BFO_0000057     data:Table .            # has participant
+    obo:BFO_0000057     data:Table ;            # has participant
+    obo:BFO_0000199     data:repair_interval .  # occupies temporal region
 
 data:repair_interval    a    obo:BFO_0000202 ;  # temporal interval
     obo:BFO_0000222     iso8601:20261009 ;      # has first instant
@@ -27,8 +28,14 @@ data:modification_end   a    obo:BFO_0000035 ;  # process boundary
     obo:BFO_0000199     iso8601:20261209 .      # occupies temporal region
 
 # leg A
-data:leg_a              a    obo:BFO_0000040 .  # material entity OBJECT BETTER BECAUSE IT IS SELF-CONTAINED AND CAUSALLY UNIFIED
+data:leg_a              a    obo:BFO_0000040 ;  # material entity OBJECT BETTER BECAUSE IT IS SELF-CONTAINED AND CAUSALLY UNIFIED
+    obo:BFO_0000176     data:Table .            # continuant part of
 
+# leg A being part of the table: a process with the leg and the table as participants
+data:leg_a_part_of_table a   obo:BFO_0000015 ;  # process
+    obo:BFO_0000057     data:leg_a ,            # has participant
+                        data:Table ;
+    obo:BFO_0000199     data:leg_a_part_of_table_interval .  # occupies temporal region
 
 data:leg_a_part_of_table_interval a obo:BFO_0000202 ;  # temporal interval
     obo:BFO_0000222     iso8601:20241009 ;      # has first instant
@@ -43,9 +50,13 @@ data:leg_a_removed      a    obo:BFO_0000035 ;  # process boundary
     obo:BFO_0000199     iso8601:20261009 .      # occupies temporal region
 
 # leg B
-data:leg_b              a    obo:BFO_0000040 .  # material entity
+data:leg_b              a    obo:BFO_0000040 ;  # material entity
+    obo:BFO_0000176     data:Table .            # continuant part of
 
+# leg B being part of the table: a process with the leg and the table as participants
 data:leg_b_part_of_table a   obo:BFO_0000015 ;  # process
+    obo:BFO_0000057     data:leg_b ,            # has participant
+                        data:Table ;
     obo:BFO_0000199     data:leg_b_part_of_table_interval .  # occupies temporal region
 
 data:leg_b_part_of_table_interval a obo:BFO_0000202 ;  # temporal interval

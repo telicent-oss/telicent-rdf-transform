@@ -15,37 +15,36 @@ mapping_file_format: text/turtle
 
 queries:
 
-  # 0. Roles — BFO role pattern back to IES Post / InPost
+  # 0. Change patterns: time, installation, roles
   #
-  # Matches only the role pattern (see ies4_to_bfo_mapper rules 7e-7g):
-  #   bearer   BFO_0000196 bearer of           role (BFO_0000023)
-  #   role     BFO_0000056 participates in     InPost process (has process boundaries)
-  #   role     BFO_0000056 participates in     gain / loss of role processes
-  #   role     cco:ont00001992 has organizational context  organisation
+  # These rules all have order 0 and run in the sequence they appear in this
+  # file (queries are sorted with a stable sort). They must run before rules
+  # 1-10 and 100, which would otherwise turn the same processes into generic
+  # ies:Event / _attendance nodes.
   #
-  # Produces (one ies:Post per BFO role, since a BFO role has a single bearer):
-  #   role            -> ies:Post, ies:isPartOf organisation
-  #   organisation    -> ies:Organisation (range of cco:ont00001992 is cco:Organization)
-  #   InPost process  -> ies:InPost, ies:isStateOf bearer and post
-  #   boundaries      -> ies:BoundingState, ies:isStartOf / ies:isEndOf, ies:inPeriod
-  #   instants        -> ies:ParticularPeriod with ies:iso8601PeriodRepresentation
-  #   gain / loss     -> ies:Event, ies:inPeriod the InPost instant it meets,
-  #                      with an ies:EventParticipant for the role
-  # bearer of is not kept: in IES it is expressed by the InPost being a state
-  # of both the bearer and the post. The bearer itself is left to rule 100.
+  #   0a unmap_role_changes      gain / loss of role -> ies:Event
+  #   0b unmap_process_time      process boundaries / instants / interval
+  #                              -> ies:BoundingState / ies:ParticularPeriod
+  #   0c unmap_installed_state   process whose two participants are a part and
+  #                              its whole -> ies:InstalledState
+  #   0d unmap_roles             role pattern -> ies:Post / ies:InPost
   #
-  # Runs before rule 6 so role participations are not turned into generic
-  # _attendance nodes. Updates run in sequence.
+  # Native BFO does not instantiate histories, so none of these rules expect
+  # or produce BFO history nodes.
 
-  - name: "unmap_roles"
+  # 0a. Gain / loss of role -> ies:Event, ies:inPeriod the instant it meets.
+  # Must run before 0b: it recognises the InPost process by its BFO
+  # process boundaries and interval.
+
+  - name: "unmap_role_changes"
     description: >
-      Map the BFO role pattern (bearer of, role participating in a process with
-      process boundaries, gain / loss of role, has organizational context) back
-      to the IES Post / InPost / BoundingState / ParticularPeriod pattern.
+      Gain / loss of role processes (a role participates in them, they have no
+      process boundaries, and their interval meets the first / last instant of
+      the bounded process the role participates in) become ies:Event with
+      ies:inPeriod that instant and an ies:EventParticipant for the role.
     enabled: true
     order: 0
     query: |
-      # 0a. Gain / loss of role -> ies:Event, ies:inPeriod the instant it meets
       DELETE {
         ?change          a                obo:BFO_0000015 .
         ?change          obo:BFO_0000199  ?changeInterval .
@@ -79,17 +78,43 @@ queries:
         FILTER (?change != ?state)
         FILTER NOT EXISTS { ?anyBoundary obo:BFO_0000139 ?change . }
         BIND(IRI(CONCAT(STR(?change), "_", REPLACE(STR(?role), "^.*[/#]", ""))) AS ?participation)
-      };
+      }
 
-      # 0b. Process boundaries of the InPost process -> ies:BoundingState
+  # 0b. Time of any bounded process (reverse of ies4_to_bfo rules 7a-7d)
+  #
+  #   boundary  BFO_0000035, temporal part of (BFO_0000139) process,
+  #             occupies temporal region (BFO_0000199) instant
+  #   process   occupies temporal region (BFO_0000199) interval (BFO_0000202)
+  #   interval  has first instant (BFO_0000222) / has last instant (BFO_0000224)
+  #
+  # becomes
+  #
+  #   boundary  ies:BoundingState, ies:isStartOf / ies:isEndOf process,
+  #             ies:inPeriod instant
+  #   instant   ies:ParticularPeriod, ies:iso8601PeriodRepresentation
+  #
+  # Start or end is read from the interval: the boundary at the first instant
+  # is the start, the one at the last instant is the end. The interval is then
+  # dropped, because in IES the bounding states carry the same information.
+  # It is only dropped when both its first and its last instant have a
+  # bounding state, so no date is lost. Instant IRIs (iso8601:...) are kept.
+
+  - name: "unmap_process_time"
+    description: >
+      Map BFO process boundaries, temporal instants and the bounded process's
+      temporal interval to IES bounding states and particular periods.
+    enabled: true
+    order: 0
+    query: |
+      # Process boundaries -> ies:BoundingState
       DELETE {
         ?boundary  a                obo:BFO_0000035 .
-        ?boundary  obo:BFO_0000139  ?state .
+        ?boundary  obo:BFO_0000139  ?process .
         ?boundary  obo:BFO_0000199  ?instant .
       }
       INSERT {
         ?boundary  a             ies:BoundingState .
-        ?boundary  ?boundProp    ?state .
+        ?boundary  ?boundProp    ?process .
         ?boundary  ies:inPeriod  ?instant .
       }
       WHERE {
@@ -97,17 +122,15 @@ queries:
           (obo:BFO_0000222 ies:isStartOf)
           (obo:BFO_0000224 ies:isEndOf)
         }
-        ?bearer         obo:BFO_0000196  ?role .
-        ?role           a                obo:BFO_0000023 ;
-                        obo:BFO_0000056  ?state .
-        ?boundary       a                obo:BFO_0000035 ;
-                        obo:BFO_0000139  ?state ;
-                        obo:BFO_0000199  ?instant .
-        ?state          obo:BFO_0000199  ?stateInterval .
-        ?stateInterval  ?instantProp     ?instant .
+        ?boundary  a                obo:BFO_0000035 ;
+                   obo:BFO_0000139  ?process ;
+                   obo:BFO_0000199  ?instant .
+        ?process   obo:BFO_0000199  ?interval .
+        ?interval  a                obo:BFO_0000202 ;
+                   ?instantProp     ?instant .
       };
 
-      # 0c. Temporal instants used by those boundaries -> ies:ParticularPeriod
+      # Temporal instants used by bounding states -> ies:ParticularPeriod
       DELETE {
         ?instant  a           obo:BFO_0000203 .
         ?instant  rdfs:label  ?value .
@@ -123,11 +146,109 @@ queries:
                    rdfs:label    ?value .
       };
 
-      # 0d. InPost process -> ies:InPost, state of the bearer and of the post
+      # Interval of a bounded process, once every instant it has is carried
+      # by a bounding state (an interval may have only a first or only a last
+      # instant, e.g. a post with no recorded start)
+      DELETE {
+        ?process   obo:BFO_0000199  ?interval .
+        ?interval  ?p               ?o .
+      }
+      WHERE {
+        ?process   obo:BFO_0000199  ?interval .
+        ?interval  a                obo:BFO_0000202 ;
+                   ?p               ?o .
+        FILTER EXISTS {
+          ?anyBoundary  a  ies:BoundingState ;
+                        ?anyBoundProp  ?process .
+          VALUES ?anyBoundProp { ies:isStartOf ies:isEndOf }
+        }
+        FILTER NOT EXISTS {
+          VALUES (?instantProp ?boundProp) {
+            (obo:BFO_0000222 ies:isStartOf)
+            (obo:BFO_0000224 ies:isEndOf)
+          }
+          ?interval  ?instantProp  ?instant .
+          FILTER NOT EXISTS {
+            ?boundary  ?boundProp     ?process ;
+                       ies:inPeriod   ?instant .
+          }
+        }
+      }
+
+  # 0c. Installation (native BFO)
+  #
+  #   part     continuant part of (BFO_0000176)  whole
+  #   process  has participant (BFO_0000057)     part , whole   (and no one else)
+  #
+  # becomes
+  #
+  #   process  ies:InstalledState, ies:isStateOf part and whole
+  #
+  # BFO 2020 core's continuant part of has no time index; when the part was
+  # installed comes from the process's boundaries (0b). The continuant part of
+  # triple is removed once an ies:InstalledState expresses it, because in IES
+  # the installed state is how parthood over time is stated.
+  # Material entity: BFO_0000040 or its subclasses object (BFO_0000030),
+  # fiat object part (BFO_0000024), object aggregate (BFO_0000027).
+  # Runs before rule 5, which would otherwise turn the participations into
+  # _attendance nodes.
+
+  - name: "unmap_installed_state"
+    description: >
+      A process whose only participants are a material entity and the material
+      entity it is a continuant part of becomes an ies:InstalledState of both.
+    enabled: true
+    order: 0
+    query: |
+      DELETE {
+        ?state  a                obo:BFO_0000015 .
+        ?state  obo:BFO_0000057  ?part , ?whole .
+        ?part   obo:BFO_0000176  ?whole .
+      }
+      INSERT {
+        ?state  a              ies:InstalledState .
+        ?state  ies:isStateOf  ?part , ?whole .
+      }
+      WHERE {
+        VALUES ?partType  { obo:BFO_0000040 obo:BFO_0000030 obo:BFO_0000024 obo:BFO_0000027 }
+        VALUES ?wholeType { obo:BFO_0000040 obo:BFO_0000030 obo:BFO_0000024 obo:BFO_0000027 }
+        ?part   obo:BFO_0000176  ?whole ;
+                a                ?partType .
+        ?whole  a                ?wholeType .
+        ?state  a                obo:BFO_0000015 ;
+                obo:BFO_0000057  ?part , ?whole .
+        FILTER (?part != ?whole)
+        FILTER NOT EXISTS {
+          ?state  obo:BFO_0000057  ?other .
+          FILTER (?other != ?part && ?other != ?whole)
+        }
+      }
+
+  # 0d. Roles — BFO role pattern back to IES Post / InPost
+  #
+  # Matches only the role pattern (see ies4_to_bfo_mapper rules 7e-7g):
+  #   bearer   BFO_0000196 bearer of           role (BFO_0000023)
+  #   role     BFO_0000056 participates in     InPost process (has bounding states, 0b)
+  #   role     cco:ont00001992 has organizational context  organisation
+  #
+  # Produces (one ies:Post per BFO role, since a BFO role has a single bearer):
+  #   InPost process  -> ies:InPost, ies:isStateOf bearer and post
+  #   role            -> ies:Post, ies:isPartOf organisation
+  #   organisation    -> ies:Organisation (range of cco:ont00001992 is cco:Organization)
+  # bearer of is not kept: in IES it is expressed by the InPost being a state
+  # of both the bearer and the post. The bearer itself is left to rule 100.
+  # Gain / loss of role are handled in 0a, time in 0b.
+
+  - name: "unmap_roles"
+    description: >
+      Map the BFO role pattern (bearer of, role participating in a bounded
+      process, has organizational context) back to the IES Post / InPost pattern.
+    enabled: true
+    order: 0
+    query: |
+      # InPost process -> ies:InPost, state of the bearer and of the post
       DELETE {
         ?state   a                obo:BFO_0000015 .
-        ?state   obo:BFO_0000199  ?stateInterval .
-        ?stateInterval ?p         ?o .
         ?role    obo:BFO_0000056  ?state .
         ?bearer  obo:BFO_0000196  ?role .
       }
@@ -143,13 +264,9 @@ queries:
         ?boundary  a                ies:BoundingState ;
                    ?boundProp       ?state .
         VALUES ?boundProp { ies:isStartOf ies:isEndOf }
-        OPTIONAL {
-          ?state          obo:BFO_0000199  ?stateInterval .
-          ?stateInterval  ?p               ?o .
-        }
       };
 
-      # 0e. Role -> ies:Post; organizational context -> ies:isPartOf ies:Organisation
+      # Role -> ies:Post; organizational context -> ies:isPartOf ies:Organisation
       DELETE {
         ?role  a                obo:BFO_0000023 .
         ?role  cco:ont00001992  ?org .
